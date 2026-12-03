@@ -163,6 +163,13 @@ kbd{font:11px var(--sans);padding:1px 6px;border:1px solid var(--line);border-ra
   .td-main{padding:22px 16px 100px}
   .td-top:has(>.td-pills:empty)>#indicators{position:static;margin:0 0 12px auto}
 }
+/* Russian labels are longer than the English originals: on phones give the topology
+ * nodes a little more room so the full plural ("1 устройство", "10 устройств")
+ * wraps between words instead of mid-word. */
+@media (max-width:760px){
+  html[lang^="ru"] .td-node{width:clamp(72px,23cqi,120px)}
+  html[lang^="ru"] .td-node b{font-size:12.5px}
+}
 
 /* command palette / mobile sheet */
 .td-pop{position:fixed;inset:0;z-index:1000;background:color-mix(in srgb,#141413 30%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;animation:td-fade var(--base) var(--ease)}
@@ -464,8 +471,11 @@ body.modal-overlay-active .modal{transform:none;transition-duration:var(--base)}
 .label.success{background:var(--ok-soft);color:var(--ok)}
 .label.error,.label.danger{background:var(--bad-soft);color:var(--bad)}
 .cbi-tooltip-container{cursor:help}
-.cbi-tooltip{position:absolute;z-index:1000;left:-10000px;padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--canvas);font-size:12.5px;line-height:1.5;white-space:pre;box-shadow:var(--shadow-pop);opacity:0;transition:opacity var(--fast) var(--ease);max-width:min(420px,90vw)}
+.cbi-tooltip{position:absolute;z-index:1000;left:-10000px;padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--canvas);font-size:12.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:break-word;box-shadow:var(--shadow-pop);opacity:0;transition:opacity var(--fast) var(--ease);max-width:min(420px,90vw)}
 .cbi-tooltip-container:hover .cbi-tooltip:not(:empty){left:auto;opacity:1}
+/* block content (nlbwmon host tables): size to the content, and re-tone light-UI table colors for the dark box */
+.cbi-tooltip:has(table,.table,.head){width:max-content;max-width:calc(100vw - 16px);overflow-x:auto;white-space:normal;--ink-3:color-mix(in srgb,currentColor 65%,transparent);--line-soft:color-mix(in srgb,currentColor 18%,transparent);--tint:color-mix(in srgb,currentColor 8%,transparent)}
+.cbi-tooltip .table{margin:0;font-size:inherit}
 .cbi-tooltip.error{background:var(--bad);color:#fff}
 .cbi-tooltip.success{background:var(--ok);color:#fff}
 .cbi-tooltip.info,.cbi-tooltip.notice{background:var(--accent-2);color:var(--on-accent)}

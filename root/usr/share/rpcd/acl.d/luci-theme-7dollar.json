@@ -165,7 +165,8 @@
 				"passwall2",
 				"samba4",
 				"shadowsocksr",
-				"smartdns"
+				"smartdns",
+				"eqos"
 			]
 		},
 		"write": {

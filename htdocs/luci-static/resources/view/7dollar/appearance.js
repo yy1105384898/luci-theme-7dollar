@@ -36,7 +36,7 @@ return view.extend({
 			<div class="nm"><span>${esc(name)}</span><span class="ck">${icon('tick')}</span></div></button>`).join('');
 
 		const cards = CARDS.map(([ k, n, d, need, why ]) => need && !need(tree)
-			? `<div class="td-row off"><div class="lb"><b>${esc(n)} <span class="td-chip mute">${esc(T('未检测到', 'Not found'))}</span></b><small>${esc(why)}</small></div><button type="button" class="td-switch" disabled aria-label="${esc(n)}"></button></div>`
+			? `<div class="td-row off"><div class="lb"><b>${esc(n)} <span class="td-chip mute">${esc(T('未检测到', 'Not found', 'Не найдено'))}</span></b><small>${esc(why)}</small></div><button type="button" class="td-switch" disabled aria-label="${esc(n)}"></button></div>`
 			: `<div class="td-row"><div class="lb"><b>${esc(n)}</b><small>${esc(d)}</small></div><button type="button" class="td-switch" data-card="${k}" aria-label="${esc(n)}"></button></div>`).join('');
 		const has = path => { let n = tree; for (const k of path.split('/')) n = n && n.children && n.children[k]; return !!n; };
 		const plugins = PLUGINS.map(([ k, n, path, d ]) => {
@@ -47,24 +47,26 @@ return view.extend({
 
 		const root = td.html(`<div class="td-look">
 			<div class="td-head"><div>
-				<p class="td-eyebrow">${esc(T('系统', 'System'))}</p>
-				<h1 class="td-serif">${esc(T('外观与首页', 'Appearance'))}</h1>
-				<p class="td-sub">${esc(T('只影响界面显示，立即生效，不会改动网络设置。', 'Only changes how the interface looks. Applies instantly and never touches your network.'))}</p>
+				<p class="td-eyebrow">${esc(T('系统', 'System', 'Система'))}</p>
+				<h1 class="td-serif">${esc(T('外观与首页', 'Appearance', 'Оформление'))}</h1>
+				<p class="td-sub">${esc(T('只影响界面显示，立即生效，不会改动网络设置。', 'Only changes how the interface looks. Applies instantly and never touches your network.', 'Меняет только оформление. Применяется сразу и не затрагивает сеть.'))}</p>
 			</div></div>
 
-			${usingUs ? '' : `<div class="alert-message info"><h4>${esc(T('当前没有使用 7Dollar 主题', '7Dollar is not the active theme'))}</h4><p>${esc(T('下面的设置只在 7Dollar 主题下生效。', 'The settings below only apply to the 7Dollar theme.'))}</p><div class="right"><button type="button" class="btn primary" id="td-use">${esc(T('切换到 7Dollar', 'Use 7Dollar'))}</button></div></div>`}
+			${usingUs ? '' : `<div class="alert-message info"><h4>${esc(T('当前没有使用 7Dollar 主题', '7Dollar is not the active theme', 'Тема 7Dollar не включена'))}</h4><p>${esc(T('下面的设置只在 7Dollar 主题下生效。', 'The settings below only apply to the 7Dollar theme.', 'Настройки ниже действуют только в теме 7Dollar.'))}</p><div class="right"><button type="button" class="btn primary" id="td-use">${esc(T('切换到 7Dollar', 'Use 7Dollar', 'Включить 7Dollar'))}</button></div></div>`}
 
 			<section class="td-card td-sect">
-				<h3 class="td-sect-t">${esc(T('配色', 'Palette'))}</h3>
+				<h3 class="td-sect-t">${esc(T('配色', 'Palette', 'Палитра'))}</h3>
 				<div class="td-palettes">${pal}</div>
-				<div class="td-row"><div class="lb"><b>${esc(T('显示模式', 'Mode'))}</b></div>
-					<div class="td-seg" id="td-modes"><button type="button" data-m="light">${esc(T('浅色', 'Light'))}</button><button type="button" data-m="dark">${esc(T('深色', 'Dark'))}</button><button type="button" data-m="auto">${esc(T('跟随系统', 'Auto'))}</button></div></div>
+				<div class="td-row"><div class="lb"><b>${esc(T('显示模式', 'Mode', 'Режим'))}</b></div>
+					<div class="td-seg" id="td-modes"><button type="button" data-m="light">${esc(T('浅色', 'Light', 'Светлая'))}</button><button type="button" data-m="dark">${esc(T('深色', 'Dark', 'Тёмная'))}</button><button type="button" data-m="auto">${esc(T('跟随系统', 'Auto', 'Авто'))}</button></div></div>
 			</section>
 
 			<section class="td-card td-sect">
-				<h3 class="td-sect-t">${esc(T('首页卡片', 'Home cards'))}</h3>
-				<p class="td-sect-d">${esc(T('“网络连接”卡片始终显示。', 'The Connection card is always shown.'))}</p>
+				<h3 class="td-sect-t">${esc(T('首页卡片', 'Home cards', 'Карточки на главной'))}</h3>
+				<p class="td-sect-d">${esc(T('“网络连接”卡片始终显示。', 'The Connection card is always shown.', 'Карточка «Подключение» видна всегда.'))}</p>
 				<div class="td-rows">${cards}</div>
+				<div class="td-row"><div class="lb"><b>${esc(T('速率单位', 'Speed unit', 'Единицы скорости'))}</b></div>
+					<div class="td-seg" id="td-units"><button type="button" data-m="bit">Mbps</button><button type="button" data-m="byte">MB/s</button></div></div>
 			</section>
 
 			<section class="td-card td-sect">
@@ -72,7 +74,7 @@ return view.extend({
 				<div class="td-rows">${plugins}</div>
 			</section>
 
-			<div class="td-hint">${icon('info')}<span>${esc(T('换回原主题：系统 → 通用 → 语言和界面', 'Switch back: System → General → Language and Style'))}</span></div>
+			<div class="td-hint">${icon('info')}<span>${esc(T('换回原主题：系统 → 通用 → 语言和界面', 'Switch back: System → General → Language and Style', 'Вернуться: Система → Общие → Язык и стиль'))}</span></div>
 		</div>`);
 
 		this.root = root;
@@ -119,8 +121,8 @@ return view.extend({
 		for (const k in patch) save[k] = patch[k];
 
 		return td.saveSettings(save)
-			.then(() => td.toast(T('已保存', 'Saved')))
-			.catch(e => ui.addNotification(null, E('p', T('保存失败：', 'Could not save: ') + (e.message || e)), 'error'));
+			.then(() => td.toast(T('已保存', 'Saved', 'Сохранено')))
+			.catch(e => ui.addNotification(null, E('p', T('保存失败：', 'Could not save: ', 'Не удалось сохранить: ') + (e.message || e)), 'error'));
 	},
 
 	handleSave: null,
